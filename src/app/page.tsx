@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import dynamicImport from "next/dynamic";
 import {
   ArrowRight,
   Stethoscope,
-  Utensils,
   Package,
   Scale,
   Sparkles,
@@ -346,7 +346,15 @@ export default function HomePage() {
                     <span className="rounded-md bg-amber-clinical px-3 py-1 text-xs font-semibold text-white">
                       Child company
                     </span>
-                    <Utensils className="h-5 w-5 text-alabaster/80" aria-hidden="true" />
+                    <div className="h-12 w-12 overflow-hidden rounded-xl bg-white p-1">
+                      <Image
+                        src="/images/progno-logo.png"
+                        alt="Progno Custom Meal Facility logo"
+                        width={48}
+                        height={48}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
                   </div>
                   <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-alabaster mb-3">
                     Progno Healthy Meal Delivery in {SITE_CONFIG.city}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Clock,
   ShieldCheck,
@@ -84,10 +85,21 @@ export default function PrognoPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-alabaster/15 bg-pine/70 p-7 space-y-4">
-            <p className="text-xs font-semibold text-amber-clinical">
-              Why Progno?
-            </p>
+          <div className="lg:col-span-5 rounded-xl border border-alabaster/15 bg-pine/70 p-7 space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold text-amber-bright">
+                Why Progno?
+              </p>
+              <div className="h-14 w-14 overflow-hidden rounded-xl bg-white p-1">
+                <Image
+                  src="/images/progno-logo.png"
+                  alt="Progno Custom Meal Facility logo"
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-amber-clinical shrink-0 mt-0.5" aria-hidden="true" />
