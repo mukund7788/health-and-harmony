@@ -47,15 +47,26 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
     expect(screen.getByText(/not a substitute for emergency medical care/i)).toBeInTheDocument();
   });
 
-  it("HomePage renders hero, 4 pillars, interactive Healing Horizons explorer, and workspace tools", () => {
+  it("HomePage renders hero, 4 pillars, interactive Path Finder, Healing Horizons, and Daily Audit preview", async () => {
     render(<HomePage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /Doctor-led nutrition, daily audits, and meals cooked to your chart/i
     );
     expect(screen.getByRole("tab", { name: /Enlistment/i })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Delivery/i })).toBeInTheDocument();
-    expect(screen.getByText("Google Sheets")).toBeInTheDocument();
-    expect(screen.getByText("Google Chat")).toBeInTheDocument();
+
+    // Test interactive Path Finder
+    const detoxGoalBtn = screen.getByRole("button", { name: "7-Day Detox" });
+    fireEvent.click(detoxGoalBtn);
+    expect(detoxGoalBtn).toHaveAttribute("aria-pressed", "true");
+    expect(
+      await screen.findByRole("heading", { name: "7 Days Detox" })
+    ).toBeInTheDocument();
+
+    // Test interactive Daily Audit Dashboard tabs
+    const growthTab = screen.getByRole("tab", { name: /Growth Dashboard/i });
+    fireEvent.click(growthTab);
+    expect(growthTab).toHaveAttribute("aria-selected", "true");
 
     // Test interactive Healing Horizons tab switching
     const deliveryTab = screen.getByRole("tab", { name: /Delivery/i });
