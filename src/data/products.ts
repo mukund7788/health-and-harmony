@@ -9,6 +9,7 @@ export interface Product {
   name: string;
   category: Exclude<ProductCategory, "All">;
   tag: string;
+  image: string;
   description: string;
   highlights: string[];
   availability: string;
@@ -27,6 +28,7 @@ export const PRODUCTS: Product[] = [
     name: "7-Day Metabolic Detox Hamper",
     category: "Detox & Hampers",
     tag: "Doctor-Curated Kit",
+    image: "/images/detox-hamper.jpg",
     description:
       "A complete 7-day box of specialized herbal teas, clean-eating pantry staples, and daily digestive rest essentials.",
     highlights: [
@@ -41,6 +43,7 @@ export const PRODUCTS: Product[] = [
     name: "Botanical Digestive Infusion",
     category: "Infusions & Teas",
     tag: "Gut Balance",
+    image: "/images/botanical-infusion.jpg",
     description:
       "Gentle, caffeine-free botanical blend formulated to soothe bloating, support digestive rest, and improve morning vitality.",
     highlights: [
@@ -55,6 +58,7 @@ export const PRODUCTS: Product[] = [
     name: "Daily Micronutrient & Vitality Blend",
     category: "Daily Support",
     tag: "Everyday Baseline",
+    image: "/images/micronutrient-blend.jpg",
     description:
       "Balanced daily nutritional support designed to complement doctor-prescribed meal charts and bridge common micronutrient gaps.",
     highlights: [
@@ -69,6 +73,7 @@ export const PRODUCTS: Product[] = [
     name: "Clean Hydration & Recovery Mix",
     category: "Daily Support",
     tag: "Sports & Recovery",
+    image: "/images/hydration-mix.jpg",
     description:
       "Mineral-rich hydration formula crafted for active individuals and sports programs to restore electrolyte balance without excess sugar.",
     highlights: [

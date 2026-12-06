@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageCircle, Mail, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Mail, CheckCircle2, Copy } from "lucide-react";
 import { CONTACT_INFO, buildWhatsAppUrl } from "@/data/contact";
 
 const INTEREST_OPTIONS = [
@@ -24,6 +24,43 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [emailModalInfo, setEmailModalInfo] = useState<{
+    gmailUrl: string;
+    mailtoUrl: string;
+    copied: boolean;
+  } | null>(null);
+
+  function buildBody() {
+    return [
+      `Hello Health & Harmony,`,
+      name.trim() ? `Name: ${name.trim()}` : null,
+      phone.trim() ? `Phone: ${phone.trim()}` : null,
+      email.trim() ? `Email: ${email.trim()}` : null,
+      `Interested in: ${interest}`,
+      message.trim() ? `Notes: ${message.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function handleEmailClick() {
+    const subject = `Inquiry: ${interest}`;
+    const body = buildBody();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      CONTACT_INFO.email
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(CONTACT_INFO.email).catch(() => {});
+    }
+    setEmailModalInfo({ gmailUrl, mailtoUrl, copied: true });
+    if (typeof window !== "undefined") {
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -203,16 +240,43 @@ export function ContactForm() {
           <span>Continue on WhatsApp</span>
         </button>
 
-        <a
-          href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
-            `Inquiry: ${interest}`
-          )}`}
+        <button
+          type="button"
+          onClick={handleEmailClick}
           className="inline-flex items-center justify-center gap-2 rounded-full border border-pine/25 px-6 py-3 text-sm font-medium text-pine hover:bg-mist transition-colors"
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
           <span>Email instead</span>
-        </a>
+        </button>
       </div>
+
+      {emailModalInfo && (
+        <div
+          role="status"
+          className="rounded-lg border border-pine/20 bg-mist/80 px-4 py-3 text-xs text-pine space-y-2"
+        >
+          <p className="font-semibold flex items-center gap-1.5">
+            <Copy className="h-3.5 w-3.5 text-pine-moss" aria-hidden="true" />
+            Copied {CONTACT_INFO.email} &amp; opened Gmail compose.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={emailModalInfo.gmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline hover:text-amber-clinical"
+            >
+              Open in Gmail
+            </a>
+            <a
+              href={emailModalInfo.mailtoUrl}
+              className="font-semibold underline hover:text-amber-clinical"
+            >
+              Open default mail app
+            </a>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

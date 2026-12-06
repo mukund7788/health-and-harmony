@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { Check, Leaf } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Product } from "@/data/products";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -9,30 +9,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const hasPhoto = product.id === "detox-hamper-7day";
-
   return (
     <article className="group flex flex-col justify-between rounded-xl border border-hairline bg-white p-5 sm:p-6 transition-shadow duration-200 hover:shadow-md">
       <div>
         <div className="mb-5 flex h-44 items-center justify-center rounded-lg bg-mist border border-hairline relative overflow-hidden">
-          {hasPhoto ? (
-            <Image
-              src="/images/detox-hamper.jpg"
-              alt={product.name}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            />
-          ) : (
-            <div className="flex flex-col items-center gap-2 text-pine/80">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white border border-hairline">
-                <Leaf className="h-5 w-5 text-pine" aria-hidden="true" />
-              </div>
-              <span className="text-xs font-medium text-pine-moss">
-                {product.category}
-              </span>
-            </div>
-          )}
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          />
           <span className="absolute top-3 right-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-medium text-pine border border-hairline">
             {product.tag}
           </span>

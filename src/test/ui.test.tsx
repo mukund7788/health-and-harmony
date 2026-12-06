@@ -142,6 +142,14 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
     const calledUrl = openSpy.mock.calls[0][0] as string;
     expect(calledUrl).toContain("https://wa.me/918141710180?text=");
     expect(calledUrl).toContain("Rohan%20Mehta");
+
+    // Click Email instead -> opens Gmail compose & shows fallback links
+    fireEvent.click(screen.getByRole("button", { name: /Email instead/i }));
+    expect(screen.getByText(/Copied Hnh\.nutrition1@gmail\.com/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open in Gmail/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("mail.google.com")
+    );
   });
 
   it("PrognoPage and SecondOpinionsPage render key content", () => {
