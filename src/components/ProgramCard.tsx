@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import React from "react";
 import { CheckCircle2, ChevronDown, Clock } from "lucide-react";
 import type { Program } from "@/data/programs";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -11,12 +8,9 @@ interface ProgramCardProps {
 }
 
 export function ProgramCard({ program }: ProgramCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <article
-      className={`flex flex-col justify-between rounded-xl border p-6 sm:p-7 transition-shadow duration-200 hover:shadow-md ${
+      className={`flex flex-col justify-between rounded-xl border p-6 sm:p-7 ${
         program.featured
           ? "border-pine/30 bg-mist/60"
           : "border-hairline bg-white"
@@ -41,52 +35,30 @@ export function ProgramCard({ program }: ProgramCardProps) {
           {program.summary}
         </p>
 
-        {/* Compact Expandable Inclusions Drawer */}
-        <div className="border-t border-hairline pt-3.5 mb-5">
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            aria-expanded={expanded}
-            className="flex w-full items-center justify-between text-xs font-semibold text-pine py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine rounded"
-          >
-            <span>
-              {expanded
-                ? "Hide clinical inclusions"
-                : `View clinical inclusions (${program.inclusions.length})`}
-            </span>
+        {/* Zero-JS Native Disclosure */}
+        <details className="group border-t border-hairline pt-3.5 mb-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-pine py-2 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-pine rounded">
+            <span>View clinical inclusions ({program.inclusions.length})</span>
             <ChevronDown
-              className={`h-4 w-4 text-pine-moss transition-transform duration-200 ${
-                expanded ? "rotate-180" : ""
-              }`}
+              className="h-4 w-4 text-pine-moss transition-transform duration-150 group-open:rotate-180"
               aria-hidden="true"
             />
-          </button>
-
-          <AnimatePresence initial={false}>
-            {expanded && (
-              <motion.ul
-                initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
-                transition={{ duration: 0.22 }}
-                className="overflow-hidden space-y-2 pt-3"
+          </summary>
+          <ul className="space-y-2 pt-2">
+            {program.inclusions.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm text-ink"
               >
-                {program.inclusions.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm text-ink"
-                  >
-                    <CheckCircle2
-                      className="h-4 w-4 shrink-0 text-pine-moss mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-        </div>
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0 text-pine-moss mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
 
       <div className="pt-4 border-t border-hairline flex flex-col gap-3">
@@ -97,7 +69,7 @@ export function ProgramCard({ program }: ProgramCardProps) {
           message={`Hello Health & Harmony, I would like to know more about the "${program.name}" program.`}
           label={`Inquire about ${program.name}`}
           variant={program.featured ? "primary" : "secondary"}
-          className="w-full"
+          className="w-full min-h-[48px]"
         />
       </div>
     </article>

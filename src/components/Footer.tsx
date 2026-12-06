@@ -14,15 +14,15 @@ export function Footer() {
           {/* Brand & NAP Column */}
           <div className="space-y-4 lg:col-span-1">
             <BrandMark variant="light" />
-            <p className="text-sm leading-relaxed text-alabaster/75">
+            <p className="text-sm leading-relaxed text-alabaster/80">
               {CONTACT_INFO.tagline}
             </p>
-            <div className="rounded-lg border border-alabaster/15 bg-pine/50 p-3.5 text-xs text-alabaster/80 space-y-1.5">
+            <div className="rounded-lg border border-alabaster/15 bg-pine p-3.5 text-xs text-alabaster/90 space-y-1.5">
               <p className="font-semibold text-alabaster">
                 {SITE_CONFIG.brandName} ({SITE_CONFIG.shortName})
               </p>
               <p className="flex items-start gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-amber-clinical shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-3.5 w-3.5 text-amber-bright shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   {SITE_CONFIG.fullAddress}, {SITE_CONFIG.city}, {SITE_CONFIG.state}
                 </span>
@@ -33,42 +33,42 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-sans text-xs font-semibold text-alabaster/60 mb-4">
+            <h3 className="font-sans text-xs font-semibold text-alabaster/75 mb-4">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/programs" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/programs" className="text-alabaster/90 hover:text-white transition-colors">
                   Clinical Nutrition Programs
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/products" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Detox Hampers &amp; Infusions
                 </Link>
               </li>
               <li>
-                <Link href="/progno" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/progno" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Progno Meal Delivery
                 </Link>
               </li>
               <li>
-                <Link href="/second-opinions" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/second-opinions" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Online Second Opinions
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/blog" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Clinical Nutrition Blog
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-alabaster/85 hover:text-white transition-colors">
+                <Link href="/contact" prefetch={false} className="text-alabaster/90 hover:text-white transition-colors">
                   Contact &amp; Inquiry
                 </Link>
               </li>
@@ -77,7 +77,7 @@ export function Footer() {
 
           {/* Condition Pages */}
           <div>
-            <h3 className="font-sans text-xs font-semibold text-alabaster/60 mb-4">
+            <h3 className="font-sans text-xs font-semibold text-alabaster/75 mb-4">
               Conditions We Manage
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -85,7 +85,8 @@ export function Footer() {
                 <li key={c.slug}>
                   <Link
                     href={`/${c.slug}`}
-                    className="text-alabaster/85 hover:text-white transition-colors"
+                    prefetch={false}
+                    className="text-alabaster/90 hover:text-white transition-colors"
                   >
                     {c.title}
                   </Link>
@@ -94,7 +95,8 @@ export function Footer() {
               <li>
                 <Link
                   href="/meal-delivery/city"
-                  className="text-alabaster/85 hover:text-white transition-colors"
+                  prefetch={false}
+                  className="text-alabaster/90 hover:text-white transition-colors"
                 >
                   Meal Delivery in {SITE_CONFIG.city}
                 </Link>
@@ -104,7 +106,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-sans text-xs font-semibold text-alabaster/60 mb-4">
+            <h3 className="font-sans text-xs font-semibold text-alabaster/75 mb-4">
               Get in touch
             </h3>
             <ul className="space-y-3 text-sm">
@@ -113,18 +115,18 @@ export function Footer() {
                   href={buildWhatsAppUrl("Hello Health & Harmony, I have an inquiry.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-alabaster/85 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 text-alabaster/90 hover:text-white transition-colors"
                 >
-                  <Phone className="h-4 w-4 text-amber-clinical shrink-0" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-amber-bright shrink-0" aria-hidden="true" />
                   <span>{SITE_CONFIG.phoneDisplay} (WhatsApp)</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.fallbackEmail}`}
-                  className="inline-flex items-center gap-2.5 text-alabaster/85 hover:text-white transition-colors break-all"
+                  className="inline-flex items-center gap-2.5 text-alabaster/90 hover:text-white transition-colors break-all"
                 >
-                  <Mail className="h-4 w-4 text-amber-clinical shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-amber-bright shrink-0" aria-hidden="true" />
                   <span>{SITE_CONFIG.businessEmail}</span>
                 </a>
               </li>
@@ -133,9 +135,9 @@ export function Footer() {
                   href={SITE_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-alabaster/85 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 text-alabaster/90 hover:text-white transition-colors"
                 >
-                  <Instagram className="h-4 w-4 text-amber-clinical shrink-0" aria-hidden="true" />
+                  <Instagram className="h-4 w-4 text-amber-bright shrink-0" aria-hidden="true" />
                   <span>@{SITE_CONFIG.instagramHandle}</span>
                 </a>
               </li>
@@ -144,7 +146,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar + Medical Disclaimer + Last Reviewed */}
-        <div className="mt-12 border-t border-alabaster/15 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-alabaster/65">
+        <div className="mt-12 border-t border-alabaster/15 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-alabaster/80">
           <div className="space-y-1">
             <p>
               © {new Date().getFullYear()} Health &amp; Harmony (HnH) &amp; Progno. All rights reserved.

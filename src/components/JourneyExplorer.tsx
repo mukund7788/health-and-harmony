@@ -124,7 +124,7 @@ export function JourneyExplorer() {
               onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
               disabled={activeIndex === 0}
               aria-label="Previous journey step"
-              className="inline-flex items-center gap-1 rounded-full border border-hairline px-3.5 py-2 text-xs font-medium text-pine hover:bg-mist disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex min-h-[48px] items-center gap-1 rounded-full border border-hairline px-4 py-2 text-xs font-medium text-pine hover:bg-mist disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               <span>Previous</span>
@@ -138,7 +138,7 @@ export function JourneyExplorer() {
               }
               disabled={activeIndex === HEALING_HORIZONS_STEPS.length - 1}
               aria-label="Next journey step"
-              className="inline-flex items-center gap-1 rounded-full border border-hairline px-3.5 py-2 text-xs font-medium text-pine hover:bg-mist disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex min-h-[48px] items-center gap-1 rounded-full border border-hairline px-4 py-2 text-xs font-medium text-pine hover:bg-mist disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <span>Next</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />

@@ -44,4 +44,9 @@
   .container-page {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
+
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
+  }
 }

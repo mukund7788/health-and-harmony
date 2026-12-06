@@ -18,7 +18,7 @@ export function FaqAccordion() {
               onClick={() => setOpenId(isOpen ? null : faq.id)}
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${faq.id}`}
-              className="flex w-full items-center justify-between gap-4 py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-pine rounded-lg"
+              className="flex min-h-[48px] w-full items-center justify-between gap-4 py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-pine rounded-lg"
             >
               <span className="font-serif text-lg font-semibold text-pine">
                 {faq.question}

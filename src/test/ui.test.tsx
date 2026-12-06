@@ -54,7 +54,9 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
     );
     expect(screen.getByRole("heading", { name: /Conditions we manage/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Meet your doctor/i })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Enlistment/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("tab", { name: /Enlistment/i })
+    ).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Delivery/i })).toBeInTheDocument();
 
     // Test interactive Path Finder

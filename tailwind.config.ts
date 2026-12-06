@@ -12,17 +12,18 @@ const config: Config = {
         pine: {
           DEFAULT: "#0F2E22",
           deep: "#091F16",
-          moss: "#2C5E4A",
+          moss: "#24503E",
         },
         mist: "#EEF2EF",
         alabaster: "#FCFCFA",
         amber: {
-          clinical: "#B86B11",
-          hover: "#9A580C",
+          clinical: "#945206",
+          hover: "#7A4204",
+          bright: "#F5B762",
           tint: "#FDF6EC",
         },
         ink: "#171C1A",
-        muted: "#52605A",
+        muted: "#43504A",
         hairline: "#DCE3DE",
       },
       fontFamily: {

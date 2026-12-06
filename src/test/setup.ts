@@ -10,10 +10,12 @@ vi.mock("next/link", () => ({
   default: ({
     href,
     children,
+    prefetch: _prefetch,
     ...props
   }: {
     href: string;
     children: React.ReactNode;
+    prefetch?: boolean;
     [key: string]: unknown;
   }) => React.createElement("a", { href, ...props }, children),
 }));
@@ -24,24 +26,16 @@ vi.mock("next/image", () => ({
     alt,
     fill: _fill,
     priority: _priority,
+    fetchPriority: _fetchPriority,
+    quality: _quality,
     ...props
   }: {
     src: string;
     alt: string;
     fill?: boolean;
     priority?: boolean;
+    fetchPriority?: string;
+    quality?: number;
     [key: string]: unknown;
   }) => React.createElement("img", { src, alt, ...props }),
 }));
-
-class MockIntersectionObserver {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-
-Object.defineProperty(window, "IntersectionObserver", {
-  writable: true,
-  configurable: true,
-  value: MockIntersectionObserver,
-});
