@@ -39,19 +39,21 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
 
   it("Footer renders company structure, contact info, and medical disclaimer", () => {
     render(<Footer />);
-    expect(screen.getByText(/Parent: Health & Harmony/i)).toBeInTheDocument();
-    expect(screen.getByText(/Child: Progno/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Health & Harmony \(HnH\)/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Child brand: Progno Custom Meal Facility/i)).toBeInTheDocument();
     expect(screen.getByText(/\+91 81417 10180/)).toBeInTheDocument();
-    expect(screen.getByText(/Hnh\.nutrition1@gmail\.com/i)).toBeInTheDocument();
+    expect(screen.getByText(/care@\[FINAL DOMAIN\]/i)).toBeInTheDocument();
     expect(screen.getByText(/@hnh_wellness/i)).toBeInTheDocument();
     expect(screen.getByText(/not a substitute for emergency medical care/i)).toBeInTheDocument();
   });
 
-  it("HomePage renders hero, 4 pillars, interactive Path Finder, Healing Horizons, and Daily Audit preview", async () => {
+  it("HomePage renders hero, conditions, interactive Path Finder, Healing Horizons, and Daily Audit preview", async () => {
     render(<HomePage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Doctor-led nutrition, daily audits, and meals cooked to your chart/i
+      /Doctor-Led Diet Programs & Custom Meal Delivery for Diabetes, PCOS & Weight Loss/i
     );
+    expect(screen.getByRole("heading", { name: /Conditions we manage/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Meet your doctor/i })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Enlistment/i })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Delivery/i })).toBeInTheDocument();
 
@@ -103,7 +105,7 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
   it("FaqAccordion toggles questions open and closed", () => {
     render(<FaqAccordion />);
     const firstBtn = screen.getByRole("button", {
-      name: /How do the daily doctor audits work\?/i,
+      name: /How does the daily Google Sheet audit work\?/i,
     });
     expect(firstBtn).toHaveAttribute("aria-expanded", "true");
 
@@ -111,7 +113,7 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
     expect(firstBtn).toHaveAttribute("aria-expanded", "false");
 
     const secondBtn = screen.getByRole("button", {
-      name: /How does Progno work with Health & Harmony\?/i,
+      name: /What is the cost of a doctor-supervised diet plan/i,
     });
     fireEvent.click(secondBtn);
     expect(secondBtn).toHaveAttribute("aria-expanded", "true");
@@ -155,9 +157,9 @@ describe("Health & Harmony + Progno UI Unit Tests", () => {
   it("PrognoPage and SecondOpinionsPage render key content", () => {
     const { unmount } = render(<PrognoPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Precision meals synced to your doctor's health chart/i
+      /Healthy diet meal delivery in \[CITY\], synced to your doctor's chart/i
     );
-    expect(screen.getByText(/Uncompromised Food Hygiene/i)).toBeInTheDocument();
+    expect(screen.getByText(/Uncompromised food hygiene/i)).toBeInTheDocument();
     unmount();
 
     render(<SecondOpinionsPage />);

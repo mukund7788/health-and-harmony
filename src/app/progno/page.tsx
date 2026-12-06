@@ -11,11 +11,20 @@ import {
 } from "lucide-react";
 import { PrognoMark } from "@/components/BrandMark";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+import { SITE_CONFIG, buildCanonical } from "@/data/seo-config";
 
 export const metadata: Metadata = {
-  title: "Progno — Custom Meal Facility",
-  description:
-    "Progno is Health & Harmony's custom meal facility. Doctor-prescribed meals prepared under strict hygiene and delivered on time.",
+  title: `Healthy Diet Meal Delivery in ${SITE_CONFIG.city} | Progno`,
+  description: `Progno delivers doctor-prescribed, calorie-counted, high-protein meals in ${SITE_CONFIG.city} with zero grocery waste and strict hygiene. Pair with your HnH chart.`,
+  alternates: { canonical: buildCanonical("/progno") },
+  openGraph: {
+    title: `Healthy Diet Meal Delivery in ${SITE_CONFIG.city} | Progno`,
+    description: `Progno delivers doctor-prescribed, calorie-counted, high-protein meals in ${SITE_CONFIG.city} with zero grocery waste and strict hygiene.`,
+    url: buildCanonical("/progno"),
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 const PROGNO_PROBLEMS_SOLVED = [
@@ -35,23 +44,29 @@ const PROGNO_PROBLEMS_SOLVED = [
     icon: Clock,
     title: "Precision timing & zero skipped meals",
     description:
-      "Your meals are prepared and delivered in sync with your custom meal chart at dedicated times—helping you regulate intake effortlessly without skipping meals.",
+      "Your calorie-counted meals are prepared and delivered in sync with your custom meal chart at dedicated times—helping you regulate intake effortlessly.",
   },
 ];
 
 export default function PrognoPage() {
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", url: buildCanonical("/") },
+    { name: `Progno Meal Delivery in ${SITE_CONFIG.city}`, url: buildCanonical("/progno") },
+  ]);
+
   return (
     <div className="bg-alabaster">
+      <JsonLd data={breadcrumb} />
       {/* Hero */}
       <section className="bg-pine-deep text-alabaster py-16 sm:py-24 border-b border-pine/20">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-6">
             <PrognoMark variant="light" />
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
-              Precision meals synced to your doctor&apos;s health chart.
+              Healthy diet meal delivery in {SITE_CONFIG.city}, synced to your doctor&apos;s chart.
             </h1>
             <p className="text-base sm:text-lg text-alabaster/80 leading-relaxed max-w-2xl">
-              &ldquo;Because you can&apos;t control every variable in your schedule, we also control the kitchen. Our precision meals turn your nutritional intake into a predictable, high-performance constant.&rdquo;
+              &ldquo;Because you can&apos;t control every variable in your schedule, we also control the kitchen. Our calorie-counted, high-protein and diabetic meal delivery turns your nutrition into a constant.&rdquo;
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <WhatsAppButton
@@ -63,7 +78,7 @@ export default function PrognoPage() {
                 href="/programs"
                 className="inline-flex items-center gap-2 rounded-full border border-alabaster/30 px-5 py-2.5 text-sm font-medium text-alabaster hover:bg-alabaster/10 transition-colors"
               >
-                <span>View HnH programs</span>
+                <span>Explore clinical nutrition programs</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -81,7 +96,7 @@ export default function PrognoPage() {
                     Clinical customization &amp; quick service
                   </h2>
                   <p className="text-sm text-alabaster/75 mt-1">
-                    Every meal is tailored to fit your complete, doctor-prescribed health chart with fast, reliable delivery.
+                    Every meal is tailored to fit your complete, doctor-prescribed health chart with fast, reliable delivery across {SITE_CONFIG.city} and {SITE_CONFIG.serviceAreas.join(", ")}.
                   </p>
                 </div>
               </div>
@@ -92,7 +107,7 @@ export default function PrognoPage() {
                     Uncompromised food hygiene
                   </h2>
                   <p className="text-sm text-alabaster/75 mt-1">
-                    Every dish is crafted under pristine, strictly monitored conditions from our kitchen to your table.
+                    Every dish is crafted under pristine, strictly monitored conditions from our kitchen to your table—including pure vegetarian and Jain options.
                   </p>
                 </div>
               </div>

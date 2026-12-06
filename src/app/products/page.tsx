@@ -2,26 +2,43 @@ import type { Metadata } from "next";
 import React from "react";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+import { buildCanonical } from "@/data/seo-config";
 
 export const metadata: Metadata = {
-  title: "Nutrition Products",
+  title: "Detox Hampers & Herbal Infusions",
   description:
-    "Explore Health & Harmony's doctor-curated nutrition products, detox hampers, botanical infusions, and daily micronutrient support.",
+    "Shop doctor-curated 7-day detox hampers, botanical digestive infusions, daily micronutrient blends, and clean hydration mixes. Pre-order on WhatsApp.",
+  alternates: { canonical: buildCanonical("/products") },
+  openGraph: {
+    title: "Detox Hampers & Herbal Infusions | Health & Harmony",
+    description:
+      "Shop doctor-curated 7-day detox hampers, botanical digestive infusions, daily micronutrient blends, and clean hydration mixes. Pre-order on WhatsApp.",
+    url: buildCanonical("/products"),
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 export default function ProductsPage() {
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", url: buildCanonical("/") },
+    { name: "Detox Hampers & Herbal Infusions", url: buildCanonical("/products") },
+  ]);
+
   return (
     <div className="py-14 sm:py-20 bg-alabaster">
+      <JsonLd data={breadcrumb} />
       <div className="container-page">
         <div className="max-w-3xl mb-10 space-y-4">
           <p className="text-xs font-semibold text-amber-clinical">
             Nutrition products
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-pine">
-            Clean nutritional support, doctor-curated.
+            Detox hampers &amp; herbal infusions, doctor-curated.
           </h1>
           <p className="text-base sm:text-lg text-muted leading-relaxed">
-            Formulated to complement your personalized diet chart—from 7-day detox hampers to daily hydration and digestive infusions. Pre-order directly via WhatsApp.
+            Formulated to complement your personalised diet plan—from our 7-day detox plan hamper to gut-soothing infusions and clean electrolytes. Pre-order directly via WhatsApp.
           </p>
         </div>
 
@@ -33,7 +50,7 @@ export default function ProductsPage() {
               Need guidance on what pairs with your chart?
             </h2>
             <p className="text-sm text-muted">
-              Our nutritionists can recommend the right kit or supplement for your current wellness program.
+              Our clinical nutritionists can recommend the right kit or supplement for your current wellness program.
             </p>
           </div>
           <WhatsAppButton

@@ -53,13 +53,13 @@ export function HeroSection() {
             Health &amp; Harmony and Progno
           </p>
 
-          <h1 className="font-serif text-[2.25rem] sm:text-[3rem] lg:text-[3.75rem] font-semibold tracking-tight text-pine leading-[1.1]">
-            Doctor-led nutrition, daily audits, and meals cooked to your chart.
+          <h1 className="font-serif text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-semibold tracking-tight text-pine leading-[1.1]">
+            Doctor-Led Diet Programs &amp; Custom Meal Delivery for Diabetes, PCOS &amp; Weight Loss
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted">
-            Clinical diagnostics and daily doctor reviews paired with{" "}
-            <strong className="font-semibold text-pine">Progno</strong>, our custom meal kitchen—without the guesswork.
+            Doctor-supervised medical nutrition therapy and daily Google Sheet audits paired with{" "}
+            <strong className="font-semibold text-pine">Progno</strong> healthy meal delivery—personalised to your biology.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -90,7 +90,7 @@ export function HeroSection() {
           <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-2xl border border-hairline bg-mist">
             <Image
               src="/images/detox-hamper.jpg"
-              alt="Health & Harmony clinical botanical wellness kit"
+              alt="Doctor-curated Health & Harmony clinical nutrition kit and botanical infusions for metabolic wellness"
               fill
               priority
               className="object-cover"

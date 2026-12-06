@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import {
@@ -9,8 +10,13 @@ import {
   Sparkles,
   Clock,
   ShieldCheck,
+  UserCheck,
+  Award,
 } from "lucide-react";
 import { PROGRAMS } from "@/data/programs";
+import { CONDITIONS } from "@/data/conditions";
+import { FAQS } from "@/data/faq";
+import { SITE_CONFIG, buildCanonical } from "@/data/seo-config";
 import { HeroSection } from "@/components/HeroSection";
 import { SmoothReveal } from "@/components/MotionPrimitives";
 import { ProgramMatcher } from "@/components/ProgramMatcher";
@@ -19,16 +25,208 @@ import { JourneyExplorer } from "@/components/JourneyExplorer";
 import { AuditDashboardPreview } from "@/components/AuditDashboardPreview";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PrognoMark } from "@/components/BrandMark";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  title: `Doctor-Led Diet Plans & Meal Delivery in ${SITE_CONFIG.city} | HnH`,
+  description:
+    "Doctor-supervised nutrition for diabetes, PCOS, thyroid & weight loss, with daily audits and Progno chef-cooked meals delivered. Book a consult on WhatsApp.",
+  alternates: { canonical: buildCanonical("/") },
+};
+
+const TESTIMONIAL_SLOTS = [
+  {
+    name: "[PATIENT INITIALS / NAME 1]",
+    condition: "Type 2 Diabetes & Metabolic Care",
+    result: "[MEASURABLE RESULT, e.g. HbA1c & fasting glucose improvement]",
+    quote:
+      "[CONSENTED PATIENT TESTIMONIAL: Add verified patient quote on daily Google Sheet audits and Progno diabetic meal delivery.]",
+  },
+  {
+    name: "[PATIENT INITIALS / NAME 2]",
+    condition: "PCOS & Hormonal Balance",
+    result: "[MEASURABLE RESULT, e.g. cycle regularity & energy]",
+    quote:
+      "[CONSENTED PATIENT TESTIMONIAL: Add verified patient quote on doctor-supervised PCOS nutrition.]",
+  },
+  {
+    name: "[PATIENT INITIALS / NAME 3]",
+    condition: "Weight Loss & Progno Meals",
+    result: "[MEASURABLE RESULT, e.g. fat loss & adherence]",
+    quote:
+      "[CONSENTED PATIENT TESTIMONIAL: Add verified patient quote on calorie-counted Progno meal delivery.]",
+  },
+];
 
 export default function HomePage() {
   const featuredPrograms = PROGRAMS.filter((p) => p.featured);
+  const homeUrl = buildCanonical("/");
+
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "LocalBusiness"],
+      name: `${SITE_CONFIG.brandName} (${SITE_CONFIG.shortName})`,
+      url: homeUrl,
+      logo: `${SITE_CONFIG.siteUrl}/icon`,
+      image: `${SITE_CONFIG.siteUrl}/images/detox-hamper.jpg`,
+      telephone: SITE_CONFIG.phoneDisplay,
+      priceRange: SITE_CONFIG.priceRange,
+      openingHours: SITE_CONFIG.openingHours,
+      sameAs: [SITE_CONFIG.instagramUrl],
+      areaServed: SITE_CONFIG.serviceAreas,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: SITE_CONFIG.fullAddress,
+        addressLocality: SITE_CONFIG.city,
+        addressRegion: SITE_CONFIG.state,
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: SITE_CONFIG.brandName,
+      url: homeUrl,
+      sameAs: [SITE_CONFIG.instagramUrl],
+      subOrganization: {
+        "@type": "Organization",
+        name: SITE_CONFIG.childBrandName,
+        url: buildCanonical("/progno"),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Physician",
+      name: SITE_CONFIG.doctor.name,
+      description: `${SITE_CONFIG.doctor.qualifications} · Reg. ${SITE_CONFIG.doctor.regNo}`,
+      worksFor: {
+        "@type": "MedicalBusiness",
+        name: SITE_CONFIG.brandName,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_CONFIG.brandName,
+      url: homeUrl,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
+        },
+      })),
+    },
+    buildBreadcrumbSchema([{ name: "Home", url: homeUrl }]),
+  ];
 
   return (
     <>
+      <JsonLd data={structuredData} />
+
       {/* 1. Ambient Motion & Photography Hero */}
       <HeroSection />
 
-      {/* 2. Corporate Architecture (Concise 2-Column Split) */}
+      {/* 2. Conditions We Manage */}
+      <section className="py-14 sm:py-20 bg-alabaster border-b border-hairline">
+        <div className="container-page">
+          <SmoothReveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine mb-2.5">
+                  Conditions we manage with medical nutrition therapy
+                </h2>
+                <p className="text-base text-muted">
+                  Serving {SITE_CONFIG.city} &amp; {SITE_CONFIG.serviceAreas.join(", ")} — online consultations across India.
+                </p>
+              </div>
+              <Link
+                href="/programs"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-pine hover:text-amber-clinical transition-colors"
+              >
+                <span>Compare all 7 clinical nutrition programs</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </SmoothReveal>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CONDITIONS.map((cond) => (
+              <Link
+                key={cond.slug}
+                href={`/${cond.slug}`}
+                className="group rounded-xl border border-hairline bg-white p-5 transition-all hover:border-pine/35 hover:shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-semibold text-pine-moss">
+                    {cond.eyebrow}
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-pine mt-1 mb-2 group-hover:text-amber-clinical transition-colors">
+                    {cond.title}
+                  </h3>
+                  <p className="text-xs text-muted leading-relaxed line-clamp-3">
+                    {cond.intro}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-pine">
+                  <span>Explore {cond.title} diet plan</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+
+            <Link
+              href="/products"
+              className="group rounded-xl border border-hairline bg-mist/60 p-5 transition-all hover:border-pine/35 flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-[11px] font-semibold text-pine-moss">
+                  Digestive &amp; Microbiome Support
+                </span>
+                <h3 className="font-serif text-xl font-semibold text-pine mt-1 mb-2 group-hover:text-amber-clinical transition-colors">
+                  Gut Health &amp; 7-Day Detox
+                </h3>
+                <p className="text-xs text-muted leading-relaxed">
+                  Botanical digestive infusions and our 7-day detox plan hamper for metabolic rest.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-pine">
+                <span>Explore detox hampers &amp; infusions</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/second-opinions"
+              className="group rounded-xl border border-hairline bg-mist/60 p-5 transition-all hover:border-pine/35 flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-[11px] font-semibold text-pine-moss">
+                  Allopathy · Ayurveda · Homeopathy · Dental
+                </span>
+                <h3 className="font-serif text-xl font-semibold text-pine mt-1 mb-2 group-hover:text-amber-clinical transition-colors">
+                  Second Opinion Online
+                </h3>
+                <p className="text-xs text-muted leading-relaxed">
+                  Multi-system specialist roundtable coordinated with your family physician.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-pine">
+                <span>Book a second medical opinion online</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Corporate Architecture */}
       <section className="py-14 sm:py-20 bg-alabaster">
         <div className="container-page">
           <SmoothReveal>
@@ -37,13 +235,12 @@ export default function HomePage() {
                 Two connected companies, one care standard.
               </h2>
               <p className="text-base text-muted">
-                Health &amp; Harmony leads your clinical strategy; Progno executes your daily meals.
+                Health &amp; Harmony leads your doctor-supervised diet plan; Progno executes your daily meals.
               </p>
             </div>
           </SmoothReveal>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Parent Company: HnH */}
             <SmoothReveal className="lg:col-span-7">
               <div className="h-full rounded-xl border border-hairline bg-white p-6 sm:p-8">
                 <div className="flex items-center justify-between border-b border-hairline pb-4 mb-5">
@@ -71,10 +268,10 @@ export default function HomePage() {
                       </div>
                       <div>
                         <h4 className="font-serif text-lg font-semibold text-pine group-hover:text-amber-clinical transition-colors">
-                          Wellness Services &amp; Consulting
+                          Clinical Nutritionist &amp; Consulting
                         </h4>
                         <p className="text-sm text-muted">
-                          7 clinical programs with diagnostics and daily doctor audits.
+                          7 clinical programs with lab diagnostics and daily doctor audits.
                         </p>
                       </div>
                     </div>
@@ -91,10 +288,10 @@ export default function HomePage() {
                       </div>
                       <div>
                         <h4 className="font-serif text-lg font-semibold text-pine group-hover:text-amber-clinical transition-colors">
-                          Nutrition Products
+                          Nutrition Products &amp; 7-Day Detox Plan
                         </h4>
                         <p className="text-sm text-muted">
-                          7-day detox hampers, botanical infusions, and daily support.
+                          Detox hampers, botanical infusions, and daily micronutrient support.
                         </p>
                       </div>
                     </div>
@@ -111,7 +308,7 @@ export default function HomePage() {
                       </div>
                       <div>
                         <h4 className="font-serif text-lg font-semibold text-pine group-hover:text-amber-clinical transition-colors">
-                          Second Opinions
+                          Second Opinions Online
                         </h4>
                         <p className="text-sm text-muted">
                           Allopathy, Ayurveda, Homeopathy, and Dental aligned.
@@ -124,7 +321,6 @@ export default function HomePage() {
               </div>
             </SmoothReveal>
 
-            {/* Child Company: Progno */}
             <SmoothReveal delay={0.08} className="lg:col-span-5">
               <Link
                 href="/progno"
@@ -138,14 +334,14 @@ export default function HomePage() {
                     <Utensils className="h-5 w-5 text-alabaster/70" aria-hidden="true" />
                   </div>
                   <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-alabaster mb-3">
-                    Progno Custom Meal Facility
+                    Progno Healthy Meal Delivery in {SITE_CONFIG.city}
                   </h3>
                   <p className="text-sm text-alabaster/80 leading-relaxed mb-6">
-                    Zero grocery waste, zero kitchen mess, and meals cooked under strict hygiene to match your doctor&apos;s chart.
+                    Calorie-counted meals, diabetic meal delivery, and high-protein meal delivery cooked under strict hygiene to match your doctor&apos;s chart.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-alabaster/15 inline-flex items-center gap-2 text-sm font-semibold text-amber-clinical">
-                  <span>Explore Progno Kitchen</span>
+                  <span>Explore Progno meal delivery</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </div>
               </Link>
@@ -154,7 +350,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Interactive Path Finder */}
+      {/* 4. Interactive Path Finder */}
       <section className="py-12 sm:py-16 bg-mist border-y border-hairline">
         <div className="container-page">
           <SmoothReveal>
@@ -163,7 +359,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive Healing Horizons Client Journey */}
+      {/* 5. Interactive Healing Horizons Client Journey */}
       <section className="py-14 sm:py-20 bg-alabaster">
         <div className="container-page">
           <SmoothReveal>
@@ -172,10 +368,10 @@ export default function HomePage() {
                 Healing Horizons
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine mb-2.5">
-                Six steps from enlistment to protocol.
+                Six steps from enlistment to your personalised diet plan.
               </h2>
               <p className="text-base text-muted">
-                Click any phase to inspect how we map your baseline and build your plan.
+                Click any phase to inspect how our doctors map your baseline and build your protocol.
               </p>
             </div>
           </SmoothReveal>
@@ -184,8 +380,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Interactive Daily Audit Dashboard Preview */}
+      {/* 6. Meet Your Doctor & Clinical Overview */}
       <section className="py-14 sm:py-20 bg-mist border-y border-hairline">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5 rounded-2xl border border-hairline bg-white p-6 sm:p-8 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-pine text-alabaster">
+                <UserCheck className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-amber-clinical">
+                  Lead Clinical Director
+                </p>
+                <h2 className="font-serif text-2xl font-semibold text-pine">
+                  Meet your doctor
+                </h2>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 border-t border-hairline pt-4">
+              <p className="font-serif text-xl font-semibold text-pine">
+                {SITE_CONFIG.doctor.name}
+              </p>
+              <p className="text-sm font-medium text-pine-moss">
+                {SITE_CONFIG.doctor.qualifications}
+              </p>
+              <p className="text-xs text-muted">
+                Medical Registration: {SITE_CONFIG.doctor.regNo} · {SITE_CONFIG.doctor.experience}
+              </p>
+            </div>
+
+            <p className="text-sm text-muted leading-relaxed">
+              Serving {SITE_CONFIG.city} &amp; {SITE_CONFIG.serviceAreas.join(", ")} — online consultations across India.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine">
+              Why a doctor-supervised diet plan outperforms generic templates
+            </h2>
+            <p className="text-base text-muted leading-relaxed">
+              Whether you are searching for a clinical nutritionist for type 2 diabetes, PCOS, hypothyroidism, or fatty liver—or a sports nutritionist to sharpen athletic recovery—lasting results depend on objective diagnostics and daily follow-through. At Health &amp; Harmony, every personalised diet plan begins with a thorough History Session and Vitality Metrics lab evaluation, with doorstep sample collection available in {SITE_CONFIG.city}.
+            </p>
+            <p className="text-base text-muted leading-relaxed">
+              Our multidisciplinary Specialist Roundtable bridges clinical medicine and nutritional intelligence, while Progno handles healthy meal delivery in {SITE_CONFIG.city}—offering diabetic meal delivery, calorie-counted meals, and high-protein meal delivery tailored to vegetarian, Jain, and regional preferences. Read more in our{" "}
+              <Link href="/blog" className="font-semibold text-pine underline hover:text-amber-clinical">
+                doctor-reviewed clinical nutrition blog
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Interactive Daily Audit Dashboard Preview */}
+      <section className="py-14 sm:py-20 bg-alabaster">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
           <SmoothReveal className="lg:col-span-5 space-y-4">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine leading-tight">
@@ -202,20 +451,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Featured Programs */}
-      <section className="py-14 sm:py-20 bg-alabaster">
+      {/* 8. Featured Programs */}
+      <section className="py-14 sm:py-20 bg-mist border-y border-hairline">
         <div className="container-page">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-xl">
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine">
-                Featured pathways
+                Featured clinical pathways
               </h2>
             </div>
             <Link
               href="/programs"
               className="inline-flex items-center gap-2 text-sm font-semibold text-pine hover:text-amber-clinical transition-colors"
             >
-              <span>View all 7 programs</span>
+              <span>Compare all 7 clinical nutrition programs</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -228,7 +477,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Progno Spotlight Banner */}
+      {/* 9. Results Strip & Consented Patient Testimonials */}
+      <section className="py-14 sm:py-20 bg-alabaster">
+        <div className="container-page space-y-10">
+          <div className="grid gap-6 sm:grid-cols-3 rounded-2xl border border-hairline bg-white p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <Award className="h-6 w-6 text-amber-clinical shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-serif text-2xl font-semibold text-pine">6-Step Flow</p>
+                <p className="text-xs text-muted">Healing Horizons clinical onboarding</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <Clock className="h-6 w-6 text-amber-clinical shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-serif text-2xl font-semibold text-pine">Daily Audits</p>
+                <p className="text-xs text-muted">Doctor-reviewed Google Sheets</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <ShieldCheck className="h-6 w-6 text-amber-clinical shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-serif text-2xl font-semibold text-pine">4 Systems</p>
+                <p className="text-xs text-muted">Allopathy, Ayurveda, Homeopathy &amp; Dental</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-3xl font-semibold text-pine mb-6">
+              Patient outcomes &amp; stories
+            </h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {TESTIMONIAL_SLOTS.map((t) => (
+                <blockquote
+                  key={t.name}
+                  className="rounded-xl border border-hairline bg-white p-6 flex flex-col justify-between space-y-4"
+                >
+                  <p className="text-sm text-muted italic leading-relaxed">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                  <footer className="border-t border-hairline pt-3 text-xs">
+                    <p className="font-semibold text-pine">{t.name}</p>
+                    <p className="text-pine-moss">{t.condition}</p>
+                    <p className="text-muted mt-0.5">{t.result}</p>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Progno Spotlight Banner */}
       <section className="py-14 sm:py-20 bg-pine-deep text-alabaster">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-5">
@@ -237,14 +538,14 @@ export default function HomePage() {
               &ldquo;Because you can&apos;t control every variable in your schedule, we also control the kitchen.&rdquo;
             </h2>
             <p className="text-base text-alabaster/80 leading-relaxed max-w-xl">
-              Progno prepares and delivers every meal on schedule, synced to your doctor-prescribed chart.
+              Progno prepares and delivers calorie-counted meals on schedule in {SITE_CONFIG.city}, synced to your doctor-prescribed chart.
             </p>
             <div className="pt-2">
               <Link
                 href="/progno"
                 className="inline-flex items-center gap-2 rounded-full bg-amber-clinical px-6 py-3 text-sm font-medium text-white hover:bg-amber-hover transition-colors"
               >
-                <span>Explore Progno</span>
+                <span>Explore Progno meal delivery</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -288,12 +589,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. FAQ Section */}
+      {/* 11. FAQ Section */}
       <section className="py-14 sm:py-20 bg-alabaster">
         <div className="container-page max-w-4xl">
           <div className="text-center mb-10">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine">
-              Common questions
+              Frequently asked questions
             </h2>
           </div>
 

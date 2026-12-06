@@ -1,18 +1,33 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Phone, Mail, Instagram, MessageCircle } from "lucide-react";
+import { Phone, Mail, Instagram, MessageCircle, MapPin } from "lucide-react";
 import { CONTACT_INFO, buildWhatsAppUrl } from "@/data/contact";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+import { SITE_CONFIG, buildCanonical } from "@/data/seo-config";
 
 export const metadata: Metadata = {
-  title: "Contact & Inquiry",
-  description:
-    "Reach Health & Harmony and Progno via WhatsApp (+91 81417 10180), email, or Instagram to start your wellness program or custom meal plan.",
+  title: `Contact Clinical Nutritionist in ${SITE_CONFIG.city}`,
+  description: `Book a doctor-supervised diet consultation in ${SITE_CONFIG.city} or online across India. Reach Health & Harmony & Progno on WhatsApp (+91 81417 10180) or email.`,
+  alternates: { canonical: buildCanonical("/contact") },
+  openGraph: {
+    title: `Contact Clinical Nutritionist in ${SITE_CONFIG.city} | Health & Harmony`,
+    description: `Book a doctor-supervised diet consultation in ${SITE_CONFIG.city} or online across India. Reach Health & Harmony & Progno on WhatsApp (+91 81417 10180).`,
+    url: buildCanonical("/contact"),
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", url: buildCanonical("/") },
+    { name: `Contact Clinical Nutritionist in ${SITE_CONFIG.city}`, url: buildCanonical("/contact") },
+  ]);
+
   return (
     <div className="py-14 sm:py-20 bg-alabaster">
+      <JsonLd data={breadcrumb} />
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-start">
         {/* Left: Direct Channels */}
         <div className="lg:col-span-5 space-y-6">
@@ -21,10 +36,10 @@ export default function ContactPage() {
               Contact us
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-pine mb-3">
-              Start your wellness journey.
+              Contact our clinical nutritionist team in {SITE_CONFIG.city}.
             </h1>
             <p className="text-base text-muted leading-relaxed">
-              Reach out directly for program enlistment, nutrition product pre-orders, Progno custom meals, or second-opinion consultations.
+              Serving {SITE_CONFIG.city} &amp; {SITE_CONFIG.serviceAreas.join(", ")} — online consultations across India. Reach out for program enlistment, Progno meals, or second opinions.
             </p>
           </div>
 
@@ -53,6 +68,20 @@ export default function ContactPage() {
 
             <div className="flex items-start gap-4 rounded-xl border border-hairline bg-white p-5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-mist text-pine">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-pine-moss">
+                  Clinic address
+                </p>
+                <p className="font-sans text-sm font-semibold text-pine mt-0.5">
+                  {SITE_CONFIG.fullAddress}, {SITE_CONFIG.city}, {SITE_CONFIG.state}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 rounded-xl border border-hairline bg-white p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-mist text-pine">
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -66,7 +95,7 @@ export default function ContactPage() {
             </div>
 
             <a
-              href={`mailto:${CONTACT_INFO.email}`}
+              href={`mailto:${SITE_CONFIG.fallbackEmail}`}
               className="flex items-start gap-4 rounded-xl border border-hairline bg-white p-5 transition-colors hover:border-pine/35"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-mist text-pine">
@@ -77,7 +106,7 @@ export default function ContactPage() {
                   Email
                 </p>
                 <p className="font-sans text-base font-semibold text-pine mt-0.5 break-all">
-                  {CONTACT_INFO.email}
+                  {SITE_CONFIG.businessEmail}
                 </p>
               </div>
             </a>

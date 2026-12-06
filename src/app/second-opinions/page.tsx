@@ -2,11 +2,22 @@ import type { Metadata } from "next";
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+import { buildCanonical } from "@/data/seo-config";
 
 export const metadata: Metadata = {
-  title: "Second Opinions",
+  title: "Second Medical Opinion Online",
   description:
-    "Multi-system medical second opinions bridging Allopathy, Ayurveda, Homeopathy, and Dental expertise at Health & Harmony.",
+    "Get a multi-system second medical opinion online bridging Allopathy, Ayurveda, Homeopathy, and Dental care with doorstep labs and family doctor sync.",
+  alternates: { canonical: buildCanonical("/second-opinions") },
+  openGraph: {
+    title: "Second Medical Opinion Online | Health & Harmony",
+    description:
+      "Get a multi-system second medical opinion online bridging Allopathy, Ayurveda, Homeopathy, and Dental care with doorstep labs and family doctor sync.",
+    url: buildCanonical("/second-opinions"),
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 const MEDICAL_SYSTEMS = [
@@ -36,15 +47,21 @@ const INCLUSIONS = [
 ];
 
 export default function SecondOpinionsPage() {
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", url: buildCanonical("/") },
+    { name: "Second Medical Opinion Online", url: buildCanonical("/second-opinions") },
+  ]);
+
   return (
     <div className="py-14 sm:py-20 bg-alabaster">
+      <JsonLd data={breadcrumb} />
       <div className="container-page">
         <div className="max-w-3xl mb-12 space-y-4">
           <p className="text-xs font-semibold text-amber-clinical">
-            Multi-system clinical review
+            Second opinion online · Multi-system clinical review
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-pine">
-            Clarity when health decisions feel overwhelming.
+            Second medical opinion online when health decisions feel overwhelming.
           </h1>
           <p className="text-base sm:text-lg text-muted leading-relaxed">
             When health concerns leave your thoughts tangled, a single perspective isn&apos;t always enough. Our Second Opinions pathway brings four medical systems together so you can move forward with confidence.
