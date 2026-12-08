@@ -14,14 +14,17 @@ import {
   UserCheck,
   Award,
 } from "lucide-react";
-import { PROGRAMS } from "@/data/programs";
 import { CONDITIONS } from "@/data/conditions";
 import { FAQS } from "@/data/faq";
 import { SITE_CONFIG, buildCanonical } from "@/data/seo-config";
 import { HeroSection } from "@/components/HeroSection";
-import { ProgramCard } from "@/components/ProgramCard";
 import { PrognoMark } from "@/components/BrandMark";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/JsonLd";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+
+const ProgramsAccordion = dynamicImport(() =>
+  import("@/components/ProgramsAccordion").then((m) => m.ProgramsAccordion)
+);
 
 const ProgramMatcher = dynamicImport(() =>
   import("@/components/ProgramMatcher").then((m) => m.ProgramMatcher)
@@ -72,7 +75,6 @@ const TESTIMONIAL_SLOTS = [
 ];
 
 export default function HomePage() {
-  const featuredPrograms = PROGRAMS.filter((p) => p.featured);
   const homeUrl = buildCanonical("/");
 
   const structuredData = [
@@ -492,11 +494,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredPrograms.map((program) => (
-              <ProgramCard key={program.id} program={program} />
-            ))}
-          </div>
+          <ProgramsAccordion />
         </div>
       </section>
 
@@ -613,16 +611,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. FAQ Section */}
+      {/* 11. Two-Column Sticky FAQ + Support Section (Almond Hours Pattern) */}
       <section className="cv-auto py-14 sm:py-20 bg-alabaster">
-        <div className="container-page max-w-4xl">
-          <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine">
-              Frequently asked questions
-            </h2>
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <div>
+              <p className="text-xs font-semibold text-amber-clinical mb-2">
+                Clinical Clarity
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine mb-3">
+                Frequently asked questions
+              </h2>
+              <p className="text-base text-muted leading-relaxed">
+                Everything you need to know about daily Google Sheet audits, Progno meal delivery, and doctor-supervised nutrition.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-hairline bg-mist p-6 space-y-3">
+              <h3 className="font-serif text-xl font-semibold text-pine">
+                Still have questions?
+              </h3>
+              <p className="text-sm text-muted leading-relaxed">
+                Speak directly with our care coordinators on WhatsApp for a quick 5-minute goal check.
+              </p>
+              <WhatsAppButton
+                message="Hello Health & Harmony, I have a question before enrolling."
+                label="Message our care team"
+                variant="secondary"
+                className="w-full sm:w-auto min-h-[48px]"
+              />
+            </div>
           </div>
 
-          <FaqAccordion />
+          <div className="lg:col-span-7">
+            <FaqAccordion />
+          </div>
         </div>
       </section>
     </>

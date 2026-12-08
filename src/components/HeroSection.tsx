@@ -45,10 +45,13 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <Link
               href="/programs"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-pine px-7 py-3 text-sm font-semibold text-alabaster transition-colors hover:bg-pine-deep"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-pine px-7 py-3 text-sm font-semibold text-alabaster transition-colors hover:bg-pine-deep"
             >
               <span>Explore 7 programs</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1.5"
+                aria-hidden="true"
+              />
             </Link>
             <WhatsAppButton
               message="Hello Health & Harmony, I would like to learn about your wellness programs."
@@ -114,6 +117,37 @@ export function HeroSection() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Verdant-style Edge-Faded Clinical Pillars Marquee */}
+      <div className="mt-12 border-t border-hairline pt-6 overflow-hidden marquee-mask">
+        <div className="animate-marquee gap-8 items-center text-sm font-serif text-pine/80 select-none">
+          {[
+            "Diabetes & Prediabetes",
+            "PCOS & Hormonal Balance",
+            "Thyroid Care",
+            "Weight Loss & Metabolic Reset",
+            "Fatty Liver & Gut Health",
+            "Sports Performance",
+            "Post-Partum Rehab",
+            "Online Second Opinions",
+            "Progno Custom Meals",
+            "Diabetes & Prediabetes",
+            "PCOS & Hormonal Balance",
+            "Thyroid Care",
+            "Weight Loss & Metabolic Reset",
+            "Fatty Liver & Gut Health",
+            "Sports Performance",
+            "Post-Partum Rehab",
+            "Online Second Opinions",
+            "Progno Custom Meals",
+          ].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap">
+              <span>{item}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-clinical" aria-hidden="true" />
+            </span>
+          ))}
         </div>
       </div>
     </section>
